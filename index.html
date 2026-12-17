@@ -588,8 +588,10 @@ button:disabled:not(.option):not(.pair):not(.right):not(.err){opacity:.7}
 /* Installation and the optional counter choice */
 #top{padding-top:env(safe-area-inset-top)}
 #appTool4{display:contents}
-.tools .install4{padding-inline:13px;gap:6px;background:#fff;border:1px solid #d8cff8;color:#5737bd}
-.tools .install4:hover{background:#f5f3ff}
+.tools .install4{padding-inline:13px;gap:6px;background:#613ad9;color:#fff;font-weight:700;flex:none;white-space:nowrap}
+.tools .install4:hover{background:#4825b8}
+.tools .install4 span{display:inline}
+.setup4 .manual4{border-left:3px solid #7351df;background:#f6f3ff;border-radius:6px;padding:10px 13px;margin-block:12px;font-size:.94rem;color:#412b88}
 #net4{text-align:center;background:#fff3d6;color:#7b480c;font-size:.9rem;padding:10px 5%}
 .ask4{display:flex;align-items:center;gap:14px;border-radius:18px;margin:16px 0 0;padding:15px 20px;background:#fff;border:1px solid #e1e2f1}
 .ask4>svg{flex:none;color:var(--violet)}
@@ -611,9 +613,16 @@ button:disabled:not(.option):not(.pair):not(.right):not(.err){opacity:.7}
 .foot{flex-wrap:wrap}
 .foot button[data-nq]{margin-left:0}
 @media (min-width:761px) and (max-width:1060px){
- .tools .install4 span,.tools .share span{display:none}
- .tools .install4,.tools .share{padding:0;width:42px}
+ .tools .share span{display:none}
+ .tools .share{padding:0;width:42px}
+ .tools .install4{padding-inline:10px}
  .bar nav{gap:13px}.bar{gap:10px}
+}
+@media(min-width:761px) and (max-width:860px){
+ .tools .install4 svg{display:none}
+ .bar .brand{font-size:1.28rem;gap:5px}.bar .brand img{width:30px}
+ .bar nav{gap:10px}.bar nav button{font-size:.86rem;gap:4px}
+ .bar .tools{gap:6px}
 }
 @media(max-width:850px){
  .ask4{gap:10px;padding:14px}.ask4>svg{display:none}
@@ -628,10 +637,18 @@ button:disabled:not(.option):not(.pair):not(.right):not(.err){opacity:.7}
  .tools .install4{padding-inline:10px;gap:5px}
  .bar .tools{gap:6px}
 }
-@media(max-width:376px){
- .tools .install4 span{display:none}.tools .install4{width:40px;padding:0}.brand{gap:5px}
+@media(max-width:390px){
+ .tools .install4 svg{display:none}
+ .tools .install4{padding:0 11px}
+ .bar .brand{font-size:1.23rem;gap:5px}.bar .brand img{width:29px;height:30px}
+ .bar,.bar .tools{gap:5px}
  .foot button{padding-inline:4px}
 }
+@media(max-width:345px){
+ .bar{width:94%}.bar .brand{font-size:1.1rem;gap:4px}.bar .brand img{width:25px;height:26px}
+ .bar .tools{gap:4px}.tools .install4{padding-inline:9px}
+}
+@media(max-width:300px){.bar .brand span{display:none}}
 
 </style>
 </head>
@@ -745,7 +762,7 @@ function chrome(page){
  <div class="tools">${page==='home'?`<span id="appTool4">${tool4()}</span>`:''}<button class="btnIcon sound" data-act="sound"></button>
  ${playing?`<button class="btn soft" data-act="home">${icon('close',18)}Çık</button>`:`<button class="btn share" aria-label="Paylaş" data-act="share">${icon('share',18)}<span>Paylaş</span></button>`}</div></div>`;
  setSound();
- $('#footer').innerHTML=`<div class="frame foot">${icon('shield',16)}<span>Eğitim amaçlıdır. Klinik kararlar için kurum protokolünü izle.</span><button data-act="sources">${icon('book',16)}Kaynaklar</button><button data-nq="privacy">Kullanım ve gizlilik</button></div>`;
+ $('#footer').innerHTML=`<div class="frame foot">${icon('shield',16)}<span>Eğitim amaçlıdır. Klinik kararlar için kurum protokolünü izle.</span><button data-act="sources">${icon('book',16)}Kaynaklar</button><button data-nq="install">Kurulum yardımı</button><button data-nq="privacy">Kullanım ve gizlilik</button></div>`;
 }
 function show(s,goTop=true){
  main.innerHTML=s;
@@ -1953,7 +1970,7 @@ const standalone4=()=>!!(installed4||navigator.standalone||window.matchMedia?.('
 const status4=()=>file4?'Yerel HTML dosyası':ready4?'Çevrimdışı hazır':problem4?'Çevrimdışı kopya doğrulanamadı':'Çevrimdışı oyun hazırlanıyor…';
 function tool4(){
  const done=standalone4();
- return `<button type="button" class="btn soft install4" data-nq="install" title="${done?'Uygulama bilgisi':'Uygulamayı yükle'}" aria-label="${done?'Uygulama bilgisi':'Uygulamayı yükle'}">${icon(done?'check':'install4',18)}<span>${done?'Yüklü':'Yükle'}</span></button>`
+ return `<button type="button" class="btn soft install4" data-installed="${done}" data-nq="install" title="${done?'Uygulama bilgisi':'Uygulamayı yükle'}" aria-label="${done?'Uygulama bilgisi':'Uygulamayı yükle'}">${icon(done?'check':'install4',18)}<span>${done?'Yüklü':'Yükle'}</span></button>`
 }
 function options4(){return `<div class="choices4"><button type="button" class="btn soft" data-nq="no">İzin verme</button><button type="button" class="btn soft" data-nq="yes">İzin ver</button></div>`}
 function privacy4(){
@@ -1974,12 +1991,13 @@ function preferences4(message=''){
 }
 function refresh4(){
  const ask=$('#choice4');if(ask)ask.innerHTML=privacy4();
- const el=$('#appTool4');if(el)el.innerHTML=tool4();
+ const el=$('#appTool4');if(el&&el.firstElementChild?.dataset.installed!==String(standalone4()))el.innerHTML=tool4();
  const hint=$('#net4');if(hint){hint.hidden=navigator.onLine!==false;hint.textContent='Çevrimdışısın. Canlı oda, sıralama ve kaynak bağlantıları için internet gerekli.'}
  for(const el of document.querySelectorAll('[data-status4]')){
    el.textContent=status4();el.classList.toggle('good4',ready4);el.classList.toggle('warn4',problem4)
  }
  const go=$('#prompt4');if(go)go.hidden=!prompt4||standalone4();
+ const manual=$('#manual4');if(manual)manual.hidden=!!prompt4||standalone4();
  const retry=$('#retry4');if(retry)retry.hidden=!problem4;
 }
 function install4(note=''){
@@ -1987,8 +2005,8 @@ function install4(note=''){
  const isAndroid=/Android/i.test(navigator.userAgent);
  const guide={
  ios:['iPhone ve iPad','Bağlantıyı <b>Safari</b> ile aç.','<b>Paylaş</b> menüsünden <b>Ana Ekrana Ekle</b> seçeneğine dokun.','Varsa <b>Web Uygulaması Olarak Aç</b> seçeneğini aç ve <b>Ekle</b> düğmesine bas.'],
- android:['Android','Bağlantıyı <b>Chrome</b> ile aç.','Sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b> seçeneğini bul.','<b>Yükle</b> veya <b>Ekle</b> ile onayla.'],
- pc:['Bilgisayar','Sayfayı <b>Chrome</b> veya <b>Edge</b> ile aç.','Adres çubuğundaki yükleme simgesini veya tarayıcı menüsündeki uygulama yükleme seçeneğini kullan.']
+ android:['Android','Bağlantıyı <b>Chrome</b> ile aç.','Sağ üstten <b>⋮</b> menüsünü aç. <b>Yükle ve kısayol oluştur</b>, <b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b> seçeneğini bul.','<b>Yükle</b> veya <b>Ekle</b> ile onayla.'],
+ pc:['Bilgisayar','Sayfayı <b>Chrome</b> veya <b>Edge</b> ile aç.','Chrome’da sağ üstten <b>⋮ → Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle</b> yolunu izle. Edge’de menüden <b>Uygulamalar</b> bölümünü aç.']
  };
  const which=isApple?'ios':isAndroid?'android':'pc';
  const steps=([title,...rows])=>`<h3>${title}</h3><ol>${rows.map(v=>'<li>'+v+'</li>').join('')}</ol>`;
@@ -1999,6 +2017,7 @@ function install4(note=''){
  ${file4?`<p><a href="${pages3}" target="_blank" rel="noopener noreferrer">Yüklemek için oyunu web’de aç</a></p>`:
  standalone4()?'<p>Uygulama ayrı bir pencerede açık.</p>':
  `<button class="btn mainBtn" id="prompt4" data-nq="prompt" hidden>${icon('install4',19)} Şimdi yükle</button>
+ <p class="manual4" id="manual4">Bu tarayıcıda şu an otomatik kurulum sunulmuyor. Aşağıdaki adımları izle. Mesaj uygulamasından geldiysen bağlantıyı önce telefonunun tarayıcısında aç.</p>
  ${steps(guide[which])}
  <details><summary>Diğer cihazlar</summary>${Object.keys(guide).filter(k=>k!==which).map(k=>steps(guide[k])).join('')}</details>`}
  <h3>İnternetsiz oynamak için</h3>
@@ -2055,7 +2074,11 @@ function init4(){
      if(modal.hasAttribute('open'))preferences4()
    }
  });
- cache4();refresh4()
+ cache4();refresh4();
+ if(!file4&&route==='home'&&!location.hash&&new URLSearchParams(location.search).get('yukle')==='1'){
+  install4();
+  try{const u=new URL(location.href);u.searchParams.delete('yukle');history.replaceState(history.state,'',u.pathname+u.search)}catch{}
+ }
 }
 
 startFromURL();

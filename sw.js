@@ -2,7 +2,7 @@
 // Only the public, self-contained quiz and its install assets can be cached.
 const root = self.registration.scope;
 const prefix = 'nobetquiz:'+root+':';
-const bucket = prefix+'5ff6f39ffd68cb136ae2';
+const bucket = prefix+'8d14802a5104d826b7d8';
 const home = new URL('index.html',root).href;
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(f=>new URL(f,root).href);
 async function valid(url,res) {
