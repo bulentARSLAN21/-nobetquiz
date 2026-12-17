@@ -1,0 +1,18 @@
+{
+  "name": "NöbetQuiz • Yoğun Bakım",
+  "short_name": "NöbetQuiz",
+  "description": "Yoğun bakım hemşireliği için 200 soru, klinik alıştırmalar ve düellolar.",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fd",
+  "theme_color": "#f7f8fd",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

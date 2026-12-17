@@ -2,6 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta name="nq-version" content="4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NöbetQuiz">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fd">
 <meta name="description" content="200 soruyla yetişkin yoğun bakımı çalış. Glasgow Koma Skalası vakaları, istem okuma, ilaç eşleştirme ve 10 soruluk arkadaş turları.">
@@ -579,6 +585,54 @@ button:disabled:not(.option):not(.pair):not(.right):not(.err){opacity:.7}
 
 .opt3{display:flex;align-items:center;gap:.65rem;line-height:1.4;padding:.55rem 0;font-size:.94rem;cursor:pointer}.opt3 input{width:20px;height:20px;accent-color:#6d39e7;flex-shrink:0}
 
+/* Installation and the optional counter choice */
+#top{padding-top:env(safe-area-inset-top)}
+#appTool4{display:contents}
+.tools .install4{padding-inline:13px;gap:6px;background:#fff;border:1px solid #d8cff8;color:#5737bd}
+.tools .install4:hover{background:#f5f3ff}
+#net4{text-align:center;background:#fff3d6;color:#7b480c;font-size:.9rem;padding:10px 5%}
+.ask4{display:flex;align-items:center;gap:14px;border-radius:18px;margin:16px 0 0;padding:15px 20px;background:#fff;border:1px solid #e1e2f1}
+.ask4>svg{flex:none;color:var(--violet)}
+.ask4 b{display:block;font-size:.96rem;letter-spacing:-.015em}
+.ask4 p{font-size:.86rem;line-height:1.45;color:#565c74;margin:3px 0 0}
+.ask4 p button{display:inline;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.choices4{display:flex;gap:8px;flex:none;margin-left:auto}
+.choices4 button{min-height:40px;padding:0 15px;font-size:.91rem}
+.guide .choices4,.change4{margin-top:16px}
+.guide .notice4{border-radius:13px;padding:12px 15px;font-size:.94rem;font-weight:700;color:#513697;background:#f0edff;margin-bottom:12px}
+[data-status4].good4{color:#126451;background:#e6faf2}
+[data-status4].warn4{color:#764414;background:#fff2dc}
+.setup4 ol{padding-left:23px;color:#4e536b;margin:8px 0 15px}
+.setup4 li{padding:2px 0 2px 4px;line-height:1.55}
+.setup4 li::marker{color:var(--deep);font-weight:bold}
+.setup4 summary{cursor:pointer;color:var(--deep);font-weight:700;padding:5px 0}
+.setup4 .btn{width:100%;gap:8px;margin-top:10px}
+.guide .owner4{border-top:1px solid var(--line);margin:20px 0 0;padding-top:14px;font-size:.91rem}
+.foot{flex-wrap:wrap}
+.foot button[data-nq]{margin-left:0}
+@media (min-width:761px) and (max-width:1060px){
+ .tools .install4 span,.tools .share span{display:none}
+ .tools .install4,.tools .share{padding:0;width:42px}
+ .bar nav{gap:13px}.bar{gap:10px}
+}
+@media(max-width:850px){
+ .ask4{gap:10px;padding:14px}.ask4>svg{display:none}
+ .choices4 button{padding:0 11px}
+}
+@media(max-width:670px){
+ .ask4{display:block}.choices4{margin:12px 0 0}.choices4 button{flex:1}
+ .foot>span{flex-basis:100%}.foot{justify-content:center;text-align:center}.foot>svg{display:none}.foot button{margin:0}
+}
+@media(max-width:520px){
+ .tools .share span{display:none}.tools .share{width:40px;padding:0}
+ .tools .install4{padding-inline:10px;gap:5px}
+ .bar .tools{gap:6px}
+}
+@media(max-width:376px){
+ .tools .install4 span{display:none}.tools .install4{width:40px;padding:0}.brand{gap:5px}
+ .foot button{padding-inline:4px}
+}
+
 </style>
 </head>
 <body>
@@ -688,10 +742,10 @@ function chrome(page){
  const headerLinks=[['home','game','Oyunlar'],['wrong','repeat','Yanlışlarım'],['stats','stats','İstatistikler']];
  topBar.innerHTML=`<div class="frame bar">${brand}
  ${locked?`<span class="inGameTitle">${round.title}</span>`:`<nav aria-label="Ana menü">${headerLinks.map(([r,ic,txt])=>`<button data-act="${r}" ${r===route?'aria-current="page"':''}>${icon(ic,20)}${txt}${r==='wrong'&&db.wrong.length?`<b class="counter">${db.wrong.length}</b>`:''}</button>`).join('')}</nav>`}
- <div class="tools"><button class="btnIcon sound" data-act="sound"></button>
+ <div class="tools">${page==='home'?`<span id="appTool4">${tool4()}</span>`:''}<button class="btnIcon sound" data-act="sound"></button>
  ${playing?`<button class="btn soft" data-act="home">${icon('close',18)}Çık</button>`:`<button class="btn share" aria-label="Paylaş" data-act="share">${icon('share',18)}<span>Paylaş</span></button>`}</div></div>`;
  setSound();
- $('#footer').innerHTML=`<div class="frame foot">${icon('shield',16)}<span>Eğitim amaçlıdır. Klinik kararlar için kurum protokolünü izle.</span><button data-act="sources">${icon('book',16)}Kaynaklar</button></div>`;
+ $('#footer').innerHTML=`<div class="frame foot">${icon('shield',16)}<span>Eğitim amaçlıdır. Klinik kararlar için kurum protokolünü izle.</span><button data-act="sources">${icon('book',16)}Kaynaklar</button><button data-nq="privacy">Kullanım ve gizlilik</button></div>`;
 }
 function show(s,goTop=true){
  main.innerHTML=s;
@@ -795,6 +849,7 @@ const names={mix:'Karma tur',wrong:'Yanlışlarım',match:'İlaç eşleştirme',
 function launch(spec){
  if(!spec.ids.length)return home();
  const {mode,ids,seed:n}=spec;
+ pulse4.mode(spec.label?'smart':spec.friend!=null||spec.invite?'challenge':String(mode));
  const rand=randomFrom(n);
  round={...spec,title:spec.label?spec.label:spec.friend!=null||spec.invite?'Arkadaş turu':names[mode],step:0,earned:0,streak:0,record:0,picks:[],orders:ids.map(()=>shuffle([0,1,2,3],rand)),chosen:null};
  if(mode==='match'){
@@ -846,7 +901,7 @@ function record(id,ok){
 }
 function answer(index){
  const r=round;if(route!=='quiz'||r.chosen!==null||![0,1,2,3].includes(index))return;
- const id=r.ids[r.step],ok=index===0;
+ const id=r.ids[r.step],ok=index===0;pulse4.answer(id,ok);
  r.chosen=index;r.picks.push(index);r.earned+=Number(ok);r.streak=ok?r.streak+1:0;r.record=Math.max(r.record,r.streak);
  db.total++;db.positive+=Number(ok);db.max=Math.max(db.max,r.record);
  db.seen[id]=db.seen[id]||[0,0];db.seen[id][0]++;db.seen[id][1]+=Number(ok);
@@ -1032,10 +1087,10 @@ async function copyLink(){
    try{ok=document.execCommand('copy')}catch{}
  }
  done.textContent=ok?'Bağlantı kopyalandı.':'Bağlantıyı seçip tarayıcından kopyalayabilirsin.';
- if(ok){const b=$('[data-act=copy]');if(b)b.innerHTML=icon('check',18)+'Kopyalandı'}
+ if(ok){pulse4.share(true);const b=$('[data-act=copy]');if(b)b.innerHTML=icon('check',18)+'Kopyalandı'}
 }
 async function nativeShare(){
- try{await navigator.share(shareData)}catch(e){if(e.name!=='AbortError'&&$('#copyStatus'))$('#copyStatus').textContent='Paylaşım açılamadı. Bağlantıyı kopyalayabilirsin.'}
+ try{await navigator.share(shareData);pulse4.share(false)}catch(e){if(e.name!=='AbortError'&&$('#copyStatus'))$('#copyStatus').textContent='Paylaşım açılamadı. Bağlantıyı kopyalayabilirsin.'}
 }
 function startFromURL(){
  if(invitation())return;
@@ -1153,6 +1208,7 @@ function lobby3(){
  <button data-v="daily"><span>${icon('shift',24)}</span><span><b>Günün nöbeti</b><small>${prof.done.includes(today())?'Tamamlandı · tekrar oyna':name}</small></span>${icon('play',17)}</button>
  <button data-v="smart"><span>${icon('repeat',23)}</span><span><b>Akıllı tekrar</b><small>${n?n+' sorunun zamanı geldi':'Sana özel 10 soru'}</small></span>${icon('play',17)}</button>
  <button data-v="arena"><span>${icon('users',23)}</span><span><b>Canlı düello</b><small>Oda kur veya katıl</small></span>${icon('play',17)}</button></section>
+ <div id="choice4">${privacy4()}</div>
  <div class="sectionHead"><h2>Pratik alanı</h2><button data-v="jump">${icon('book',18)} Konulara geç</button></div>
  <div class="studios">${tools3.map(([v,ic,t,h,color,bg])=>`<button data-v="${v}" style="--tile:${color};--tint:${bg}"><span class="sIcon">${icon(ic,28)}</span><span><b>${t}</b><small>${h}</small></span></button>`).join('')}</div>`
 }
@@ -1190,7 +1246,9 @@ function cleanupStudio(page){
  stopSpeech();
  if(page!=='studio'){clearTimeout(roomTimer);roomTimer=null;roomSession=null;roomSerial++;session3=null}
 }
-function start3(kind,obj={}){cleanupStudio('home');round=null;session3={kind,...obj}}
+function start3(kind,obj={}){
+ if(['shift','chart','hand','acad','duelLocal'].includes(kind)||kind==='calc'&&obj.active||['ecg','vent','blood'].includes(kind)&&obj.exam)pulse4.mode(kind);
+ cleanupStudio('home');round=null;session3={kind,...obj}}
 function studio(title,sub,content,ic='game',keep=false){
  chrome('studio');
  show(`<div class="frame studio3"><div class="head3"><span>${icon(ic,26)}</span><div><h1>${title}</h1><p>${sub}</p></div>${btn('back3','Çık','','soft','close')}</div>${content}</div>`,!keep)
@@ -1664,6 +1722,9 @@ async function syncRoom(pos=null){
   const before=r.data;
   const data=await request3(pos==null?'state':'answer',{code:r.code,turn:before.me.step,...(pos==null?{}:{pos})});
   if(roomSession!==r)return;
+  if(data.me.step===before.me.step+1&&before.cards?.[step]){
+    const [id,order]=before.cards[step];pulse4.answer(id,order[Number(data.picks[step])]===0)
+  }
   r.data=data;
   if(data.me.step!==before.me.step||before.started!==data.started||data.peer.step!==before.peer.step||r.failed){r.failed=false;paintRoom()}
   else if(pos!=null)paintRoom()
@@ -1694,6 +1755,7 @@ function paintRoom(){
  if(me.step===5)return studio('Turun tamamlandı',code,scoreLine(me,peer)+panel('<h2>Rakibin oynuyor</h2>'+note('Rakibin beş soruyu bitirdiğinde sonuçlar burada açılır.')+msg),'users');
  const [id,order]=d.cards[me.step],q=bank[id];
  studio('Düello',code+' · '+esc(me.nick),scoreLine(me,peer)+panel(`<div class="eyebrow">Soru ${me.step+1} / 5 · ${topics[q.cat]}</div><h2>${q.q}</h2>${pickers(order.map(p=>q.choices[p]),'duelPick',-1,null)}${msg}`)+note('İki oyuncu da bitirince yanıtlar açıklanır. Hız puanı yok.'),'users',!!r.paintDone);
+ if(!r.local&&!r.counted4){pulse4.mode('live');r.counted4=true}
  r.paintDone=true
 }
 function localStart(){
@@ -1704,7 +1766,7 @@ function localStart(){
 }
 function localPick(n){
  const r=roomSession,d=r.data;if(n==null||r.passing||d.me.step>=5)return;
- d.picks+=n;if(d.cards[d.me.step][1][n]===0)d.me.points++;d.me.step++;
+ pulse4.answer(d.cards[d.me.step][0],d.cards[d.me.step][1][n]===0);d.picks+=n;if(d.cards[d.me.step][1][n]===0)d.me.points++;d.me.step++;
  if(d.me.step===5&&!r.player){
   r.passing=true;studio('Sıra değişimi','Tek cihaz · Düello',panel('<h2>Cihazı '+esc(d.peer.nick)+' alsın.</h2>'+actions(btn('localPass','Hazırım','','mainBtn','play'))),'users');return
  }
@@ -1712,7 +1774,7 @@ function localPick(n){
 }
 function localPass(){const r=roomSession,d=r.data;if(!r.passing)return;[d.me,d.peer]=[d.peer,d.me];d.picks='';r.passing=false;r.player=1;paintRoom()}
 async function copyRoom(){
- const e=$('#invite3');try{await navigator.clipboard.writeText(e.value);say('Davet bağlantısı kopyalandı.')}catch{e.focus();e.select();say('Bağlantıyı seçip kopyalayabilirsin.')}
+ const e=$('#invite3');try{await navigator.clipboard.writeText(e.value);pulse4.share(true);say('Davet bağlantısı kopyalandı.')}catch{e.focus();e.select();say('Bağlantıyı seçip kopyalayabilirsin.')}
 }
 function exportLink(blob,name){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000)
@@ -1733,7 +1795,7 @@ async function png3(share){
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error();
  if(share&&navigator.share&&typeof File==='function'){
   const f=new File([blob],'NobetQuiz.png',{type:'image/png'});
-  if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'NöbetQuiz'});return}
+  if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'NöbetQuiz'});pulse4.share(false);return}
  }
  exportLink(blob,'NobetQuiz.png');status.textContent=share?'Bu tarayıcı doğrudan paylaşımı desteklemiyor. İndirilen kartı WhatsApp’tan gönderebilirsin.':'Kart için indirme isteği gönderildi.'
  }catch(e){if(e.name!=='AbortError')status.textContent='Kart gönderilemedi. PNG indir seçeneğini dene.'}
@@ -1801,7 +1863,203 @@ document.addEventListener('keydown',e=>{if(route==='studio'&&!modal.hasAttribute
 }});
 
 
+// Daily counters live outside study records, nicknames, and backups.
+const pulse4=(()=>{
+ const perm='nq4_choice',journal='nq4_daily',first='nq4_first';
+ const supported=!!window.location&&location.protocol!=='file:'&&!!window.crypto?.getRandomValues;
+ const read=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
+ const write=(k,v)=>{try{localStorage.setItem(k,v);return read(k)===v}catch{return false}};
+ const clear=k=>{try{localStorage.removeItem(k)}catch{}};
+ const choice=()=>supported?read(perm):'no';
+ const yes=()=>choice()==='yes';
+ const modes=['mix','match','challenge','wrong','smart','0','1','2','3','4','5','shift','chart','ecg','vent','blood','calc','hand','acad','live','duelLocal'];
+ let last=Date.now(),touched=last,visible=false,remainder=0;
+ const pending=()=>{try{const x=JSON.parse(read(journal));if(Array.isArray(x))return x.filter(d=>d.day>=after(today(),-6)&&d.day<=today()).slice(-7)}catch{}return []};
+ const key=()=>Array.from(window.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ function tally(type,id,ok){
+   if(!yes())return;
+   try{
+    const day=today(),list=pending();
+    let d=list.find(v=>v.day===day);
+    if(!d){
+      if(!read(first))write(first,day);
+      d={day,key:key(),rev:0,back:Number(!!read(first)&&read(first)<day),seconds:0,copies:0,shares:0,modes:{},answers:{}};
+      list.push(d)
+    }else if(type==='visit')return;
+    if(type==='mode'&&modes.includes(String(id)))d.modes[id]=Math.min(9999,(d.modes[id]||0)+1);
+    if(type==='answer'&&Number.isInteger(id)&&bank[id]){
+      const a=d.answers[id]||[0,0];if(a[0]<9999)d.answers[id]=[a[0]+1,a[1]+Number(!ok)]
+    }
+    if(type==='copies'||type==='shares')d[type]=Math.min(9999,d[type]+1);
+    if(type==='seconds')d.seconds=Math.min(86400,d.seconds+id);
+    d.rev++;
+    write(journal,JSON.stringify(list))
+   }catch{}
+ }
+ function tick(){
+  const now=Date.now(),t=last;last=now;
+  if(!visible||!yes()||now<=t||now-t>70000)return;
+  if(new Date(t+10800000).toISOString().slice(0,10)!==today()){remainder=0;tally('visit');return}
+  remainder+=Math.max(0,Math.min(now,touched+60000)-t);
+  const s=Math.floor(remainder/1000);
+  if(s>0){tally('seconds',s);remainder-=s*1000}
+ }
+ const sending=new Set();
+ function flush(){
+   if(!yes()||navigator.onLine===false||![cloud3,'https://bulentarslan21.github.io'].includes(location.origin))return;
+   for(const d of pending()){
+     const mark=d.key+'.'+d.rev;
+     if(!yes()||d.done===d.rev||sending.has(mark))continue;
+     const {day,key,rev,back,seconds,copies,shares,modes,answers}=d;
+     const body=JSON.stringify({day,key,rev,back,seconds,copies,shares,modes,answers});
+     sending.add(mark);
+     try{
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+      fetch(cloud3+'/api/usage',{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,keepalive:true,signal:ctl.signal}).then(async r=>{
+        if(!r.ok||!(await r.json()).ok||!yes())return;
+        const list=pending(),entry=list.find(a=>a.key===key);
+        if(!entry||entry.rev!==rev)return;
+        if(day===today())entry.done=rev;else list.splice(list.indexOf(entry),1);
+        write(journal,JSON.stringify(list))
+      }).catch(()=>{}).finally(()=>{clearTimeout(timer);sending.delete(mark)})
+     }catch{sending.delete(mark)}
+   }
+ }
+ function choose(v){
+   if(!supported||!['yes','no'].includes(v)||!write(perm,v))return false;
+   last=touched=Date.now();remainder=0;
+   if(v==='yes'){tally('visit');flush()}else{clear(journal);clear(first)}
+   return true
+ }
+ function start(){
+   if(!supported)return;
+   visible=document.visibilityState!=='hidden';
+   const wake=()=>{visible=document.visibilityState!=='hidden';last=touched=Date.now();if(visible){tally('visit');flush()}};
+   const rest=()=>{tick();visible=false;flush()};
+   if(visible)wake();
+   document.addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?rest():wake());
+   for(const ev of ['pointerdown','keydown','scroll'])window.addEventListener(ev,()=>{if(yes()){if(Date.now()-touched>60000)tick();touched=Date.now();tally('visit')}},{passive:true});
+   window.addEventListener('online',flush);window.addEventListener('pageshow',wake);window.addEventListener('pagehide',rest);
+   window.addEventListener('storage',e=>{if(!e.key||e.key===perm){last=touched=Date.now();remainder=0;refresh4()}});
+   setInterval(()=>{if(yes()&&visible){tick();flush()}},25000)
+ }
+ return {choice,yes,choose,start,supported,mode:m=>tally('mode',m),answer:(id,ok)=>tally('answer',id,ok),share:copy=>tally(copy?'copies':'shares')};
+})();
+
+icons.install4='<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>';
+let prompt4=null,ready4=false,problem4=false,installed4=false;
+const file4=location.protocol==='file:';
+const standalone4=()=>!!(installed4||navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches);
+const status4=()=>file4?'Yerel HTML dosyası':ready4?'Çevrimdışı hazır':problem4?'Çevrimdışı kopya doğrulanamadı':'Çevrimdışı oyun hazırlanıyor…';
+function tool4(){
+ const done=standalone4();
+ return `<button type="button" class="btn soft install4" data-nq="install" title="${done?'Uygulama bilgisi':'Uygulamayı yükle'}" aria-label="${done?'Uygulama bilgisi':'Uygulamayı yükle'}">${icon(done?'check':'install4',18)}<span>${done?'Yüklü':'Yükle'}</span></button>`
+}
+function options4(){return `<div class="choices4"><button type="button" class="btn soft" data-nq="no">İzin verme</button><button type="button" class="btn soft" data-nq="yes">İzin ver</button></div>`}
+function privacy4(){
+ return !pulse4.supported||['yes','no'].includes(pulse4.choice())?'':`<aside class="ask4" aria-label="İsteğe bağlı kullanım ölçümü">${icon('shield',22)}<div><b>Oyunu geliştirmeye yardımcı olur musun?</b><p>İzin verirsen kullanım süresi, tekrar ziyaret, oynanan modlar, soru başına hata ve paylaşım sayıları ölçülür. <button type="button" data-nq="privacy">Ayrıntılar</button></p></div>${options4()}</aside>`
+}
+function preferences4(message=''){
+ const on=pulse4.yes();
+ popup('Kullanım ve gizlilik',`<div class="guide">
+ <p class="notice4" role="status">${message||(on?'Kullanım ölçümüne izin verdin.':'Kullanım ölçümü kapalı.')}</p>
+ <p>İzin tamamen isteğe bağlı. Seçimin oyunu ve kişisel istatistiklerini etkilemez.</p>
+ <h3>Hangi bilgiler kullanılır?</h3>
+ <p>Site sahibi günlük tarayıcı sayısını, sonraki günlerde geri dönüşleri, etkin süreyi, açılan modları, soru başına deneme ve hata sayılarını, kopyalama ve paylaşım sayılarını toplu görür.</p>
+ <p>Ölçüme isim, takma ad, oda kodu, seçtiğin yanıt, teslim metni veya ses eklenmez. Canlı düellonun takma ad ve puan kaydı bu tercihten bağımsızdır.</p>
+ <h3>Tercihini değiştirebilirsin</h3><p>Bu adreste her gün rastgele bir anahtar üretilir. Günlük sayaçlar en çok 7 gün bu tarayıcıda bekleyebilir. Bağlantı gelince NöbetQuiz sunucusuna iletilir. Sunucu günlük anahtarın özetini ve sayaçları tutar. Son 30 gün raporlanır, eski kayıtlar sayaçların düzenli temizliği sırasında veya rapor açılışında silinir.</p>
+ <p>İzni kapatınca ölçüm durur ve gönderilmeyi bekleyen sayaçlar silinir. Daha önce gönderilen sayılar raporda kalır. Her adresin tercihi ayrıdır.</p>
+ ${pulse4.supported?(pulse4.choice()?`<button class="btn soft change4" data-nq="${on?'no':'yes'}">${on?'Ölçümü kapat':'Ölçüme izin ver'}</button>`:options4()):'<p>Yerel dosyada veya bu tarayıcıda kullanım ölçümü kapalı.</p>'}
+ <p class="owner4"><a href="${cloud3}/panel" rel="noreferrer noopener" target="_blank">Site sahibi paneli</a> · NöbetQuiz 4</p></div>`,'shield')
+}
+function refresh4(){
+ const ask=$('#choice4');if(ask)ask.innerHTML=privacy4();
+ const el=$('#appTool4');if(el)el.innerHTML=tool4();
+ const hint=$('#net4');if(hint){hint.hidden=navigator.onLine!==false;hint.textContent='Çevrimdışısın. Canlı oda, sıralama ve kaynak bağlantıları için internet gerekli.'}
+ for(const el of document.querySelectorAll('[data-status4]')){
+   el.textContent=status4();el.classList.toggle('good4',ready4);el.classList.toggle('warn4',problem4)
+ }
+ const go=$('#prompt4');if(go)go.hidden=!prompt4||standalone4();
+ const retry=$('#retry4');if(retry)retry.hidden=!problem4;
+}
+function install4(note=''){
+ const isApple=/iPhone|iPod|iPad/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const isAndroid=/Android/i.test(navigator.userAgent);
+ const guide={
+ ios:['iPhone ve iPad','Bağlantıyı <b>Safari</b> ile aç.','<b>Paylaş</b> menüsünden <b>Ana Ekrana Ekle</b> seçeneğine dokun.','Varsa <b>Web Uygulaması Olarak Aç</b> seçeneğini aç ve <b>Ekle</b> düğmesine bas.'],
+ android:['Android','Bağlantıyı <b>Chrome</b> ile aç.','Sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b> seçeneğini bul.','<b>Yükle</b> veya <b>Ekle</b> ile onayla.'],
+ pc:['Bilgisayar','Sayfayı <b>Chrome</b> veya <b>Edge</b> ile aç.','Adres çubuğundaki yükleme simgesini veya tarayıcı menüsündeki uygulama yükleme seçeneğini kullan.']
+ };
+ const which=isApple?'ios':isAndroid?'android':'pc';
+ const steps=([title,...rows])=>`<h3>${title}</h3><ol>${rows.map(v=>'<li>'+v+'</li>').join('')}</ol>`;
+ popup(standalone4()?'Uygulama bilgisi':'Uygulamayı yükle',`<div class="guide setup4">
+ <p>Ücretsiz · 200 soru · Tek kişilik alıştırmalar</p>
+ <p class="notice4" data-status4 role="status">${status4()}</p>
+ ${note?`<p role="status">${note}</p>`:''}
+ ${file4?`<p><a href="${pages3}" target="_blank" rel="noopener noreferrer">Yüklemek için oyunu web’de aç</a></p>`:
+ standalone4()?'<p>Uygulama ayrı bir pencerede açık.</p>':
+ `<button class="btn mainBtn" id="prompt4" data-nq="prompt" hidden>${icon('install4',19)} Şimdi yükle</button>
+ ${steps(guide[which])}
+ <details><summary>Diğer cihazlar</summary>${Object.keys(guide).filter(k=>k!==which).map(k=>steps(guide[k])).join('')}</details>`}
+ <h3>İnternetsiz oynamak için</h3>
+ <p>İlk açılışta internete bağlı kal. Yükledikten sonra simgeden açıp “Çevrimdışı hazır” yazısını gör. Tarayıcı verilerini silersen oyunu yeniden çevrimiçi açman gerekir.</p>
+ <p>Canlı düello, haftalık sıralama ve dış kaynaklar internet gerektirir. İlerlemen bu tarayıcı ve adreste saklanır.</p>
+ <button id="retry4" class="btn soft" data-nq="retry" hidden>Tekrar dene</button>
+ <p class="owner4"><a href="${cloud3}/indir/index.html" download="index.html" rel="noopener">Tek dosyalık çevrimdışı kopya</a></p></div>`,'install4');
+ refresh4()
+}
+let timer4;
+async function cache4(){
+ if(file4)return;
+ clearTimeout(timer4);problem4=false;refresh4();
+ timer4=setTimeout(()=>{problem4=!ready4;refresh4()},17000);
+ try{
+  if(!window.isSecureContext||!('serviceWorker'in navigator))throw Error();
+  const worker=navigator.serviceWorker;
+  const reg=await worker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  const {active}=await worker.ready;
+  if(!active||active.scriptURL!==new URL('./sw.js',document.baseURI).href)throw Error();
+  const pipe=new MessageChannel();
+  pipe.port1.onmessage=e=>{ready4=e.data===true;problem4=!ready4;clearTimeout(timer4);pipe.port1.close();refresh4()};
+  active.postMessage('nq-ready',[pipe.port2]);
+  if(reg.waiting)reg.update().catch(()=>{})
+ }catch{problem4=!ready4;clearTimeout(timer4);refresh4()}
+}
+function init4(){
+ if(!window.location)return;
+ const original=document.getElementById('top');
+ original?.insertAdjacentHTML('afterend','<div role="status" id="net4" hidden></div>');
+ pulse4.start();
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt4=e;refresh4()});
+ window.addEventListener('appinstalled',()=>{installed4=true;prompt4=null;if($('#prompt4'))install4('Kurulum tamamlandı.');refresh4()});
+ window.addEventListener('online',()=>{refresh4();if(!ready4)cache4()});
+ window.addEventListener('offline',refresh4);
+ navigator.serviceWorker?.addEventListener('controllerchange',cache4);
+ document.addEventListener('click',async e=>{
+   const button=e.target.closest('[data-nq]');if(!button||button.disabled||modal.hasAttribute('open')&&!modal.contains(button))return;
+   const act=button.dataset.nq;
+   if(act==='privacy')return preferences4();
+   if(act==='install')return install4();
+   if(act==='retry')return cache4();
+   if(act==='prompt'&&prompt4){
+     const prompt=prompt4;prompt4=null;button.disabled=true;
+     try{
+       await prompt.prompt();const ans=await prompt.userChoice;
+       if(modal.hasAttribute('open')&&$('#prompt4'))install4(ans.outcome==='accepted'?'Yükleme isteği onaylandı.':'Daha sonra tarayıcı menüsünden yükleyebilirsin.')
+     }catch{install4('Yüklemeye tarayıcı menüsünden devam edebilirsin.')}
+   }
+   if(act==='yes'||act==='no'){
+     const ok=pulse4.choose(act);
+     refresh4();
+     if(!ok)return preferences4('Tercih kaydedilemedi. Tarayıcının depolama ayarlarını kontrol et.');
+     if(modal.hasAttribute('open'))preferences4()
+   }
+ });
+ cache4();refresh4()
+}
+
 startFromURL();
+init4();
 
 </script>
 <script type="text/plain" id="dm-sans-license">
